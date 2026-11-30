@@ -34,6 +34,13 @@
     .nav-links.show { display: flex; }
     .lang-switch { border-left: none; padding-left: 0; margin-left: 0; border-top: 1px solid #eee; padding-top: 16px; justify-content: flex-start; width: 100%; }
   }
+
+  .hero-video-wrap { width: 100%; aspect-ratio: 16 / 9; border-radius: 1rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,.55); outline: 1px solid rgba(255,255,255,.22); background: #000; }
+  .hero-video-wrap video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
 </style>
 </head>
 <body class="antialiased flex flex-col min-h-screen">
@@ -44,45 +51,50 @@
     <!-- 首屏 Hero 区 -->
     <section class="hero-bg text-white overflow-hidden relative py-24">
       <div class="absolute top-0 right-0 w-96 h-96 bg-teal/20 rounded-full blur-3xl"></div>
-      <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div class="reveal active">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-teal-200 mb-6">
-            <span class="w-2 h-2 rounded-full bg-amber animate-pulse"></span>
-            連接全球智慧供應鏈 · 趣倉有限公司
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div class="reveal active">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-teal-200 mb-6">
+              <span class="w-2 h-2 rounded-full bg-amber animate-pulse"></span>
+              連接全球智慧供應鏈 · 趣倉有限公司
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
+              賦能中國智造出海<br>
+              <span class="text-teal-300">一站式跨境貿易與電商</span>
+            </h1>
+            <p class="text-lg text-slate-300 mb-10 leading-relaxed">
+              紮根香港，專注技術開發、消費電子與五金門鎖進出口，以及 Amazon/Shopee/TikTok 跨境電商代運營。
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="products.html" class="px-8 py-3.5 bg-amber hover:bg-amber-400 text-navy font-bold rounded-full transition shadow-lg flex items-center gap-2 transform hover:-translate-y-1">
+                探索主營產品 →
+              </a>
+              <a href="contact.html" class="px-8 py-3.5 border border-white/50 hover:bg-white/10 text-white font-bold rounded-full transition">
+                聯繫商務洽談
+              </a>
+            </div>
           </div>
-          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
-            賦能中國智造出海<br>
-            <span class="text-teal-300">一站式跨境貿易與電商</span>
-          </h1>
-          <p class="text-lg text-slate-300 mb-10 leading-relaxed">
-            紮根香港，專注技術開發、消費電子與五金門鎖進出口，以及 Amazon/Shopee/TikTok 跨境電商代運營。
-          </p>
-          <div class="flex flex-wrap gap-4">
-            <a href="products.html" class="px-8 py-3.5 bg-amber hover:bg-amber-400 text-navy font-bold rounded-full transition shadow-lg flex items-center gap-2 transform hover:-translate-y-1">
-              探索主營產品 →
-            </a>
-            <a href="contact.html" class="px-8 py-3.5 border border-white/50 hover:bg-white/10 text-white font-bold rounded-full transition">
-              聯繫商務洽談
-            </a>
-          </div>
+        <div class="hero-video-wrap reveal w-full" style="transition-delay: 0.2s;">
+          <video controls playsinline webkit-playsinline preload="metadata" poster="assets/video/funstock-intro-poster.webp" src="assets/video/funstock-intro.mp4"></video>
         </div>
-        <div class="grid grid-cols-2 gap-4 reveal" style="transition-delay: 0.2s;">
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 reveal" style="transition-delay: 0.25s;">
           <a href="products.html" class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-2xl img-hover-zoom">
             <img src="assets/img/electronics.webp" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
             <span class="absolute bottom-4 left-4 font-bold text-sm">消費電子</span>
           </a>
-          <a href="products.html" class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-2xl img-hover-zoom translate-y-8">
+          <a href="products.html" class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-2xl img-hover-zoom">
             <img src="assets/img/hardware.webp" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
             <span class="absolute bottom-4 left-4 font-bold text-sm">五金門鎖</span>
           </a>
-          <a href="products.html" class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-2xl img-hover-zoom -translate-y-4">
+          <a href="products.html" class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-2xl img-hover-zoom">
             <img src="assets/img/fpc.webp" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
             <span class="absolute bottom-4 left-4 font-bold text-sm">柔性線路板</span>
           </a>
-          <a href="ecommerce.html" class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-2xl img-hover-zoom translate-y-4">
+          <a href="ecommerce.html" class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-2xl img-hover-zoom">
             <img src="assets/img/ecommerce.webp" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
             <span class="absolute bottom-4 left-4 font-bold text-sm">跨境電商</span>
